@@ -353,6 +353,21 @@ body{overflow:hidden}
 .proc .lane,.proc .cell:empty{display:none}
 .proc .step::after{display:none}
 }
+/* ---------- partner slide: prices (one-off + three tracks) ---------- */
+.inv.v2{grid-template-columns:minmax(0,.8fr) minmax(0,2.4fr)}
+.inv.v2 .col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.inv.v2 .tracks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.2vw,16px);flex:1}
+.inv.v2 .one-list{display:grid;gap:clamp(10px,1.2vw,16px);flex:1}
+.inv.v2 .inv-card{background:#F1EEE8;gap:8px}
+.inv.v2 .inv-card.top{background:#FFF4F2;box-shadow:inset 0 0 0 2px var(--brand)}
+.inv.v2 .inv-card h3{font-size:clamp(18px,1.5vw,22px);font-weight:600;letter-spacing:-.02em;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.inv.v2 .inv-card{container-type:inline-size}
+.inv.v2 .each b{font-size:clamp(20px,min(19cqw,7vh),58px)}
+.inv.v2 .inv-card.top .each b{color:var(--brand)}
+.inv.v2 .what{font-size:clamp(15px,1.15vw,18px);font-weight:600;line-height:1.3}
+.inv.v2 .per{margin-top:auto}
+.inv-note{margin-top:12px;font-size:14px;color:var(--muted)}
+@media (max-width:900px){.inv.v2,.inv.v2 .tracks{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -447,7 +462,7 @@ body{overflow:hidden}
 <ol class="tl" id="agenda"></ol>
 </div>
 <div class="who">
-<div class="soft c-sky rise" style="--i:3"><h3>The series</h3><ul class="bubbles"><li>10 in-person workshops, city by city</li><li>10 live webinars</li><li>One topic, taught by our engineers</li></ul></div>
+<div class="soft c-sky rise" style="--i:3"><h3>The series</h3><ul class="bubbles"><li>10 workshops, 10 webinars, or both: you choose the track</li><li>In person, city by city, and live online</li><li>One topic, taught by our engineers</li></ul></div>
 <div class="soft c-butter rise" style="--i:4"><h3>Your part in it</h3><ul class="bubbles"><li>A curriculum your team reviews before the tour</li><li>Your tool in a hands-on session at every stop</li><li>The use cases attendees build, suggested by you</li></ul></div>
 </div>
 </div>
@@ -482,19 +497,22 @@ body{overflow:hidden}
 <!-- 9. Partners: prices -->
 <section class="slide" data-name="Prices" aria-roledescription="slide" hidden>
 <span class="label rise" style="--i:0">For partners: prices</span>
-<h2 class="h inv-h rise" style="--i:1">Two ways to <em>invest</em>.</h2>
-<div class="inv">
-<div class="inv-card one rise" style="--i:2">
-<span class="small-h">A single workshop</span>
-<div class="each"><b data-price="perWorkshop"></b><span>per workshop</span></div>
-<div class="one-ev" id="ev-one"></div>
+<h2 class="h inv-h rise" style="--i:1">One activation, or <em>a series</em>.</h2>
+<div class="inv v2">
+<div class="col rise" style="--i:2">
+<span class="small-h">One-off activation</span>
+<div class="one-list">
+<div class="inv-card"><h3>Workshop</h3><div class="each"><b data-price="workshop"></b></div><p class="per">One in-person, hands-on workshop.</p></div>
+<div class="inv-card"><h3>Webinar</h3><div class="each"><b data-price="webinar"></b></div><p class="per">One live online session.</p></div>
 </div>
-<div class="inv-card series rise" style="--i:3">
-<span class="small-h">The series of 20 <em class="best">Best value</em></span>
-<div class="each"><b data-price="series"></b><span>for the series</span></div>
-<p class="per">That is <b id="each" data-price="perActivation"></b> per activation.</p>
-<div class="reel" aria-label="Events in the series"><div class="reel-track" id="inv-reel"></div></div>
-<div class="reel-foot"><div class="ticks" id="inv-ticks" aria-hidden="true"></div><span class="small-h">10 in-person workshops + 10 webinars</span></div>
+</div>
+<div class="col rise" style="--i:3">
+<span class="small-h">The Superoptimal Series</span>
+<div class="tracks">
+<div class="inv-card"><h3>Track A</h3><div class="each"><b data-price="trackA"></b></div><p class="what">10 webinars</p><p class="per"><b data-price="trackAEach"></b> per activation</p></div>
+<div class="inv-card"><h3>Track B</h3><div class="each"><b data-price="trackB"></b></div><p class="what">10 workshops</p><p class="per"><b data-price="trackBEach"></b> per activation</p></div>
+<div class="inv-card top"><h3>Track C <em class="best">Best value</em></h3><div class="each"><b data-price="trackC"></b></div><p class="what">10 workshops + 10 webinars</p><p class="per"><b data-price="trackCEach"></b> per activation</p></div>
+</div>
 </div>
 </div>
 </section>
@@ -531,7 +549,7 @@ body{overflow:hidden}
 
 <script>
 /* ---------- edit here: prices and the booking link ---------- */
-const PRICING={perWorkshop:12000,perActivation:5000,series:100000};
+const PRICING={workshop:10000,webinar:7000,trackA:50000,trackAEach:5000,trackB:80000,trackBEach:8000,trackC:100000,trackCEach:5000};
 /* Diego's booking page, the same link the tour pages use for "Partners: book a call" */
 const BOOKING_URL='https://superoptimal.pipedrive.com/scheduler/4X9vk7CE/meeting-diego-mangabeira-superoptimal';
 
@@ -583,7 +601,7 @@ function clearTimers(){T.forEach(clearTimeout);T=[]}
 /* ---------- static content ---------- */
 document.querySelectorAll('[data-book]').forEach(a=>a.href=BOOKING_URL);
 document.querySelectorAll('[data-price]').forEach(e=>e.textContent=money(PRICING[e.dataset.price]));
-$('#recap').innerHTML=['Reviewing Agent-Written Code',`${ROUTE.length} cities`,`A series, city by city`,`Series of 20: ${money(PRICING.series)}`].map(t=>`<span>${t}</span>`).join('');
+$('#recap').innerHTML=['Reviewing Agent-Written Code',`${ROUTE.length} cities`,`A series, city by city`,`Series from ${money(PRICING.trackA)}`].map(t=>`<span>${t}</span>`).join('');
 $('#agenda').innerHTML=AGENDA.map(([t,h,d,co])=>`<li${co?' class="co"':''}><time>${t}</time><div><b>${h}</b><span>${d}</span>${co?'<span class="co-tag">Co-designed with partner</span>':''}</div></li>`).join('');
 $('#titles').innerHTML=AUDIENCE_TITLES.map((t,i)=>`<li style="--i:${i}">${t}</li>`).join('');
 if(AUDIENCE_MIX.length){const m=$('#mix');m.hidden=false;m.innerHTML='<span class="small-h">Room mix</span>'+AUDIENCE_MIX.map(r=>`<div class="mix-row"><span>${r.role}</span><span class="mix-bar"><i data-pct="${r.pct}"></i></span><b>${r.pct}%</b></div>`).join('')}
@@ -657,19 +675,10 @@ return{play(){set(0,false);if(!RM)later(tick,900)},reset(){set(at%n,false)}}}
 const seriesReel=makeReel($('#reel'),$('#ticks'),SERIES.map(k=>i=>cityCard(k,i)));
 function playReel(){seriesReel.play()}
 
-/* ---------- 8. investment ---------- */
-/* the series alternates: a workshop in a city, then a webinar */
-const webCard=(n,i)=>`<div class="city-card" style="--i:${i}"><div class="pic"><div class="cv cv-web"><div class="cv-top"><span class="cv-mk">S</span><span class="cv-logo">The Superoptimal</span><span class="cv-live"><i></i>Live</span></div><div class="cv-wave" aria-hidden="true">${[38,62,90,54,100,70,44,82,58,30].map((h,k)=>`<i style="--h:${h}%;--k:${k}"></i>`).join('')}</div><div class="cv-bot"><div class="cv-kick">Online session</div><div class="cv-title">Live<br><span class="grad">Webinar</span></div><div class="cv-meta">EPISODE ${String(n).padStart(2,'0')}</div></div></div></div><div class="body"><h4>Webinar ${n}</h4><div class="when">Live online</div></div></div>`;
-$('#ev-one').innerHTML=cityCard('sf',0,'In-person workshop');
-const invReel=makeReel($('#inv-reel'),$('#inv-ticks'),SERIES.flatMap((k,j)=>[i=>cityCard(k,i,'In-person workshop'),i=>webCard(j+1,i)]));
-let shownEach=PRICING.perActivation,countRaf=0;
-function animateEach(to){cancelAnimationFrame(countRaf);const from=shownEach,t0=performance.now(),dur=RM?0:650;
-const step=now=>{const k=dur?Math.min(1,(now-t0)/dur):1;shownEach=from+(to-from)*(1-Math.pow(1-k,3));$('#each').textContent=money(shownEach);if(k<1)countRaf=requestAnimationFrame(step)};countRaf=requestAnimationFrame(step)}
-function playInvestment(){invReel.play();if(RM)return;shownEach=PRICING.perWorkshop;$('#each').textContent=money(shownEach);later(()=>animateEach(PRICING.perActivation),700)}
 
 /* ---------- slideshow ---------- */
 const slides=[...document.querySelectorAll('.slide')];const N=slides.length;
-const ENTER={'Who we are':rotateLogos,'Topics':playTopics,"Who's in the room":playMix,'Cities':playMap,'A series':playReel,'Prices':playInvestment};
+const ENTER={'Who we are':rotateLogos,'Topics':playTopics,"Who's in the room":playMix,'Cities':playMap,'A series':playReel};
 $('#bars').innerHTML=slides.map((s,i)=>`<a class="bar" href="#${i+1}" data-go="${i+1}"><i>${String(i+1).padStart(2,'0')}</i><span>${s.dataset.name}</span></a>`).join('');
 const bars=[...document.querySelectorAll('.bar')];
 $('#dots').innerHTML=slides.map((s,i)=>`<button class="dot" type="button" data-go="${i+1}" aria-label="Slide ${i+1}: ${s.dataset.name}"></button>`).join('');
@@ -712,7 +721,7 @@ box.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-tx,
 const fromHash=()=>parseInt((location.hash||'').slice(1),10)||1;
 window.addEventListener('popstate',()=>go(fromHash(),'none'));
 window.addEventListener('hashchange',()=>{if(fromHash()!==cur)go(fromHash(),'none')});
-addEventListener('resize',()=>{const n=slides[cur-1]?.dataset.name;if(n==='A series')seriesReel.reset();if(n==='Investment')invReel.reset()});
+addEventListener('resize',()=>{const n=slides[cur-1]?.dataset.name;if(n==='A series')seriesReel.reset()});
 go(fromHash(),'replace');
 </script>
 </body>
