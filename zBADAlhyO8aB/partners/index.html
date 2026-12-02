@@ -462,7 +462,7 @@ body{overflow:hidden}
 <ol class="tl" id="agenda"></ol>
 </div>
 <div class="who">
-<div class="soft c-sky rise" style="--i:3"><h3>The series</h3><ul class="bubbles"><li>10 in-person workshops, city by city</li><li>10 live webinars</li><li>One topic, taught by our engineers</li></ul></div>
+<div class="soft c-sky rise" style="--i:3"><h3>The series</h3><ul class="bubbles"><li>10 workshops, 10 webinars, or both: you choose the track</li><li>In person, city by city, and live online</li><li>One topic, taught by our engineers</li></ul></div>
 <div class="soft c-butter rise" style="--i:4"><h3>Your part in it</h3><ul class="bubbles"><li>A curriculum your team reviews before the tour</li><li>Your tool in a hands-on session at every stop</li><li>The use cases attendees build, suggested by you</li></ul></div>
 </div>
 </div>
@@ -675,9 +675,6 @@ return{play(){set(0,false);if(!RM)later(tick,900)},reset(){set(at%n,false)}}}
 const seriesReel=makeReel($('#reel'),$('#ticks'),SERIES.map(k=>i=>cityCard(k,i)));
 function playReel(){seriesReel.play()}
 
-/* ---------- 8. investment ---------- */
-/* the series alternates: a workshop in a city, then a webinar */
-const webCard=(n,i)=>`<div class="city-card" style="--i:${i}"><div class="pic"><div class="cv cv-web"><div class="cv-top"><span class="cv-mk">S</span><span class="cv-logo">The Superoptimal</span><span class="cv-live"><i></i>Live</span></div><div class="cv-wave" aria-hidden="true">${[38,62,90,54,100,70,44,82,58,30].map((h,k)=>`<i style="--h:${h}%;--k:${k}"></i>`).join('')}</div><div class="cv-bot"><div class="cv-kick">Online session</div><div class="cv-title">Live<br><span class="grad">Webinar</span></div><div class="cv-meta">EPISODE ${String(n).padStart(2,'0')}</div></div></div></div><div class="body"><h4>Webinar ${n}</h4><div class="when">Live online</div></div></div>`;
 
 /* ---------- slideshow ---------- */
 const slides=[...document.querySelectorAll('.slide')];const N=slides.length;
@@ -724,7 +721,7 @@ box.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-tx,
 const fromHash=()=>parseInt((location.hash||'').slice(1),10)||1;
 window.addEventListener('popstate',()=>go(fromHash(),'none'));
 window.addEventListener('hashchange',()=>{if(fromHash()!==cur)go(fromHash(),'none')});
-addEventListener('resize',()=>{const n=slides[cur-1]?.dataset.name;if(n==='A series')seriesReel.reset();if(n==='Investment')invReel.reset()});
+addEventListener('resize',()=>{const n=slides[cur-1]?.dataset.name;if(n==='A series')seriesReel.reset()});
 go(fromHash(),'replace');
 </script>
 </body>
